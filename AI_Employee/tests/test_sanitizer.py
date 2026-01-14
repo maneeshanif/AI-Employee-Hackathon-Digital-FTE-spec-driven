@@ -51,7 +51,7 @@ class TestCredentialSanitizer(unittest.TestCase):
     def test_mask_token_formats_correctly(self):
         """Test that token masking shows first 4 and last 4 characters."""
         # Long token (>8 chars)
-        long_token = 'sk_test_FAKEKEY123ghijklmnopqrstuvwxyz'
+        long_token = 'sk_test_FAKEKEYabcdefghijklmnopqrstuvwxyz'
         masked = self.sanitizer._mask_token(long_token)
         self.assertEqual(masked, 'sk_l...wxyz')
         
